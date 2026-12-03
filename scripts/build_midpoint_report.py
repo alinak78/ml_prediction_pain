@@ -17,6 +17,8 @@ OUT = ROOT / 'output/reports'
 OUT.mkdir(parents=True, exist_ok=True)
 saved = json.loads((ROOT / 'reports/literature_factor_results.json').read_text())
 initial = json.loads((ROOT / 'reports/initial_results.json').read_text())
+holdout_path = ROOT / 'reports/holdout_results.json'
+holdout = json.loads(holdout_path.read_text()) if holdout_path.exists() else None
 metrics = {(r['dataset'], r['model']): r for r in saved['metrics']}
 original = {r['model']: r for r in initial['metrics']}
 paired = {(r['dataset'], r['model'], r['reference'], r['metric']): r
@@ -57,12 +59,12 @@ blocks += [('title', 'Menstrual pain prediction midpoint report'),
 h('Title slide')
 p('Predicting menstrual pain using health and lifestyle factors')
 p('Team: Alina Kapanova, Fiona Wang and Vicky Wang')
-p('Analysis checkpoint: November 1, 2026 | Presentation: 6 minutes plus 2 minutes for questions')
-p('We have completed the core data processing, model comparison and evaluation. The main finding is that prior-day bodily symptoms improve the ranking of next-day cramp risk beyond prior-day pain severity in mcPHASES, while classification gains are mixed. Pain history remains a strong reference. Our evidence supports a multifactor forecasting analysis with explicit limits on generalization and clinical use.')
+p('Analysis checkpoint: ' + ('November 5' if holdout else 'November 1') + ', 2026 | Presentation: 6 minutes plus 2 minutes for questions')
+p('We have completed the core data processing, model comparison and evaluation. Prior-day bodily symptoms add ranking information beyond prior-day pain severity in the original mcPHASES cross-validation analysis, while classification gains are mixed. Pain history remains a strong reference. ' + ('A November 5 retrospective participant holdout also shows a numerical symptom AP gain, but its adjusted interval includes zero; bleeding history has the highest AP among the prespecified test forests. ' if holdout else '') + 'Our evidence supports a multifactor forecasting analysis with explicit limits on generalization and clinical use.')
 h('1 Background')
 h('Problem and research question', 2)
 p('Menstrual pain can disrupt study, work and daily activities. A systematic review of 38 studies involving 21,573 young women estimated dysmenorrhea prevalence at 71.1%; separate pooled estimates found 20.1% reporting school or university absence and 40.9% reporting impaired classroom performance or concentration. These estimates describe the review populations, rather than the prevalence in our dataset [1].')
-p('Our research question is: do prior-day bodily symptoms, sleep, stress or mood, physical activity, bleeding history and wearable physiology add predictive information beyond previous-day cramp severity? We predict whether the following observed study day has moderate-or-higher cramps, using features recorded on the preceding day.')
+p('Our research question is: do prior-day bodily symptoms, sleep, stress or mood, physical activity, bleeding history and wearable physiology add predictive information beyond previous-day cramp severity? We predict whether the following study day has an observed moderate-or-higher cramp label, using features from exact day t-1; missing days are never bridged.')
 h('Approach and research foundation', 2)
 p('We combine existing Fitbit Sense measurements with daily symptom diaries, build one participant-day record and evaluate logistic regression, a decision tree and random forests on held-out participants. Wearable menstrual-cycle research motivates testing physiological features, but detecting fertility or cycle phase does not establish pain-prediction performance [2,3].')
 p('The four supplied sources refine our hypotheses. Slater et al. studied 432 Raine participants and linked menstrual pain with experimental pain sensitivity after adjustment; the IASP article explains that study [4,5]. Hagy analyzed 157 adults over two years: somatic symptoms distinguished some pain trajectories, while the detailed predictor table also contained one depression contrast; sleep and catastrophizing contrasts were not significant [6].')
@@ -134,7 +136,7 @@ p('All changing predictors are joined from exact day t-1. Missing days are not b
 h('Models and evaluation implemented', 2)
 p('Logistic regression provides an additive model; the decision tree captures simple nonlinear splits; the random forest captures interactions. The main forest uses 200 trees, maximum depth 6, minimum leaf size 5, balanced subsampling and seed 42. Logistic regression uses balanced classes; the original tree has depth 4 and minimum leaf size 10. We selected the proposal’s binary task because the more severe categories are sparse.')
 p('Five-fold GroupKFold keeps each participant entirely within one test fold. Feature filtering above 60% missingness, median imputation with indicators and scaling are fitted within training folds. Baselines include majority class, prior pain and prior-flow timing. The extension compares each feature block, the full model, seven models omitting one block and models without cramp history. Settings and decision thresholds remain fixed.')
-p('Evaluation includes average precision, macro F1, balanced accuracy, ROC-AUC and confusion counts. We use 2,000 paired participant-bootstrap resamples of fixed held-out predictions. Interpretation uses logistic coefficients and held-out permutation importance; SHAP was proposed but is not part of the completed interpretation. The existing demographic audit concerns the original models and supports only sufficiently represented groups. All 30 software tests pass; saved original model predictions reproduce to a tolerance of 1e-12.')
+p('Evaluation includes average precision, macro F1, balanced accuracy, ROC-AUC and confusion counts. We use 2,000 paired participant-bootstrap resamples of fixed held-out predictions. Interpretation uses logistic coefficients and held-out permutation importance; SHAP was proposed but is not part of the completed interpretation. The existing demographic audit concerns the original models and supports only sufficiently represented groups. All ' + ('35' if holdout else '30') + ' software tests pass; saved original model predictions reproduce to a tolerance of 1e-12.')
 
 page()
 h('4 Initial results')
@@ -178,20 +180,49 @@ table(['MPIS logistic inputs', 'Average precision', 'Balanced accuracy', 'Macro 
 p('The clinical block adds menarche age, cycle length, period duration, live births, reported endometriosis and adenomyosis status, and nonmenstrual pain frequency. Its balanced-accuracy gain has a paired interval of ' + interval('lr_history_clinical', 'lr_history', metric='balanced_accuracy', dataset='mpis_control_only') + '. In the stricter pre-intervention-only sensitivity, balanced accuracy is approximately 0.745 for both models. Source timing and provenance inconsistencies, possible intervention carry-over and unverified participant non-overlap limit interpretation.')
 p('PhysioPain supplies a separate current-pain experiment using Empatica E4 recordings and lifestyle surveys [12]. Our usable contrast has 17 participants: 8 with moderate-or-higher menstrual pain, 1 with mild menstrual pain and 8 no-pain controls. Lifestyle logistic balanced accuracy is 0.646, wearable logistic 0.465 and combined logistic 0.472. Adding wearables did not help that model. These short recordings cannot validate next-day forecasting, and neither supplementary analysis evaluates a frozen mcPHASES model externally.')
 
+if holdout:
+    page(force=True)
+    h('Retrospective participant holdout added November 5', 2)
+    d, t = holdout['development'], holdout['test']
+    fixed = {r['model']: r for r in holdout['metrics'] if r['rule'] == 'fixed_0.5'}
+    selected = {r['model']: r for r in holdout['metrics'] if r['rule'] == 'development_selected'}
+    contrasts = [r for r in holdout['paired_differences'] if r['rule'] == 'fixed_0.5' and r['metric'] == 'average_precision']
+    labels = {'rf_history': 'RF pain severity', 'rf_symptoms': 'RF pain plus symptoms',
+              'rf_bleeding': 'RF pain plus bleeding', 'rf_physiology': 'RF pain plus physiology',
+              'lr_history': 'LR pain severity', 'lr_symptoms': 'LR pain plus symptoms'}
+    p(f'We added a fixed participant-separated development/test evaluation. Development uses {d["participants"]} participants and {d["days"]:,} days, including {d["positive_days"]} higher-pain days. Testing uses {t["participants"]} participants and {t["days"]:,} days, including {t["positive_days"]} higher-pain days ({t["positive_prevalence"]:.1%}). Participant overlap is zero. The split was determined once from participant IDs with seed 42 and was not retried based on outcomes.')
+    p('All 42 participants were already included in inspected earlier analyses. This is therefore a retrospective internal holdout, not an untouched final test set or independent validation. The model specifications and protocol were fixed before fitting this run, after earlier cohort inspection. The earlier cross-validation scores above and the test scores below describe different evaluations and must not be mixed.')
+    p('Six fixed model specifications test pain severity alone and added symptom, bleeding or physiology blocks. Five-fold participant-grouped validation uses only the 33 development participants. Missingness filtering, imputation and scaling are fit within training folds. Decision thresholds maximize development out-of-fold balanced accuracy on a fixed grid, with the same procedure for matched history models. Final estimators and thresholds were saved before test scoring.')
+    table(['Test model at threshold 0.5', 'Average precision', 'Balanced accuracy', 'Macro F1'],
+          [[labels[name], f'{r["average_precision"]:.3f}', f'{r["balanced_accuracy"]:.3f}', f'{r["macro_f1"]:.3f}']
+           for name, r in fixed.items()], [3.7, 1.1, 1.2, 1.0])
+    p('The test AP reference is 0.108. Adding symptoms raises random-forest AP from 0.377 to 0.460. At threshold 0.5, the symptom forest detects 43 of 80 higher-pain days with 43 false positives, compared with 47 detected and 55 false positives for severity alone. Thus, it removes 12 false alarms but misses four more higher-pain days; balanced accuracy decreases from 0.752 to 0.736. Bleeding history reaches AP 0.494, the highest among these prespecified forests, showing that the leading domain varies across evaluations.')
+    h('Multiplicity adjustment and training only threshold results', 2)
+    p('We used 10,000 paired participant-cluster bootstrap resamples of fixed test predictions. Four declared AP contrasts receive Bonferroni-adjusted percentile intervals, each at 98.75% confidence for nominal 95% family coverage. With only nine test participants, these are approximate exploratory intervals. This correction covers these four contrasts, not historical feature searches or descriptive classification metrics.')
+    table(['AP comparison with matched history model', 'Change', 'Adjusted interval'],
+          [[labels[r['model']], f'{r["delta"]:+.3f}',
+            f'[{r["bonferroni_ci_low"]:+.3f}, {r["bonferroni_ci_high"]:+.3f}]'] for r in contrasts],
+          [4.0, .8, 2.2])
+    p('The symptom-forest and physiology-forest intervals include zero. Bleeding-forest and symptom-logistic intervals remain positive in this conditional calculation; the latter adds only symptoms and differs from the earlier full-feature logistic analysis. These comparisons are not confirmed effects in a new population.')
+    p('Development validation selected threshold 0.46 for both history and symptom forests. The symptom forest then detects 45 higher-pain days with 51 false positives, for test balanced accuracy 0.743; the history forest remains at 0.752. This threshold adjustment does not establish better classification than pain history. AP is unchanged by the threshold. Equal weighting of test participants preserves the AP ordering: severity 0.365, symptoms 0.447, bleeding 0.479 and physiology 0.407. Full results and the saved protocol are documented in reports/retrospective_holdout_analysis.md and reports/holdout_results.json.')
+
 page()
 h('5 Next steps and discussion')
 h('Issues encountered and how we handled them', 2)
 p('Access delayed the original download, and the later mcPHASES interval had too few observed cramp labels for a meaningful final test. We used the authorized extraction and retained 2022 as the primary cohort. Missing sensors and diaries required explicit quality rules and training-only imputation. Class imbalance required balanced metrics and simple baselines. Correlated symptoms and physiology required block comparisons rather than interpreting a large feature list as evidence of independent effects.')
-p('The evidence remains exploratory. The cohorts have already been inspected, and no independent final test set exists. Bootstrap intervals condition on saved predictions, without refitting, and have no correction for the many comparisons. Repeated daily records do not increase the number of independent participants. Prior pain can influence symptoms, sleep and activity, and common diary reporting may contribute to correlations. Actual report or upload availability at forecast time is not established. We do not infer causes, treatment effects, diagnosis or clinical readiness.')
+p('The evidence remains exploratory. The cohorts have already been inspected, and no untouched independent final test set exists. ' + ('The new retrospective holdout separates fitting and testing within this run and adjusts four AP comparisons, but cannot remove earlier cohort inspection or feature selection. Original cross-validation intervals remain unadjusted. ' if holdout else 'Bootstrap comparisons have no multiplicity adjustment. ') + 'Bootstrap intervals condition on saved predictions without refitting. Repeated daily records do not increase the number of independent participants. Prior pain can influence symptoms, sleep and activity, and common diary reporting may contribute to correlations. Actual report or upload availability at forecast time is not established. We do not infer causes, treatment effects, diagnosis or clinical readiness.')
 h('Project conclusion at midpoint', 2)
-p('We have implemented a reproducible multifactor menstrual-pain forecasting analysis. The clearest additional ranking information comes from the five bodily symptoms when added to pain severity alone. Bleeding history also helps ranking; broader classification and supplementary-cohort gains are inconsistent. We will report both the added information and the limits, rather than selecting one metric to claim universal improvement.')
+p('We have implemented a reproducible multifactor menstrual-pain forecasting analysis. The original cross-validation analysis finds its clearest additional ranking information in the bodily symptom block. ' + ('In the retrospective holdout, the symptom gain is numerical and uncertain after adjustment, while bleeding history has the highest AP among the prespecified forests. ' if holdout else 'Bleeding history also helps ranking. ') + 'Broader classification and supplementary-cohort gains are inconsistent. We report both the added information and the limits, rather than selecting one metric to claim universal improvement.')
+page(force=True)
 h('Final completion timeline', 2)
-p('The October core milestones are complete, and the November 1 extensions are complete. Only delivery and presentation tasks remain. New participant collection, restricted-data applications, prospective deployment, threshold tuning and external clinical validation are future extensions outside this final course scope.')
+p('The October core milestones and November 1 extensions are complete. ' + ('A retrospective participant holdout and development-only threshold evaluation were completed November 5. Individual bodily symptom contribution analysis remains due November 15; threshold-result verification and final explanation review are due November 25. ' if holdout else 'Two targeted analyses remain: evaluating each bodily symptom’s contribution by November 15 and evaluating training-only classification thresholds by November 25. ') + 'Final review, reporting, rehearsal and submission are due December 1, 2026. These analyses use the existing mcPHASES data and remain exploratory. New participant collection, restricted-data applications, prospective deployment and external clinical validation remain outside this final course scope.')
 table(['Due date', 'Remaining task', 'Completion evidence'], [
-    ['November 30, 2026', 'Review figures, metric labels and symptom explanations', 'Every displayed value matches the saved aggregate run'],
-    ['November 30, 2026', 'Finalize report, references and presentation text', 'Consistent claims, correct citations and clear study limitations'],
-    ['November 30, 2026', 'Rehearse and review the six minute presentation', 'Timed run and prepared responses for two minutes of questions'],
-    ['November 30, 2026', 'Submit final report, code and presentation', 'Final files packaged; restricted participant data excluded'],
+    ['November 15, 2026', 'Evaluate individual bodily symptom contributions', 'Per-symptom removal comparisons and a held-out importance chart, with participant-level uncertainty and correlated symptoms discussed'],
+    ['November 25, 2026', 'Verify threshold results and explain the tradeoffs' if holdout else 'Evaluate training-only classification thresholds', 'Review the November 5 saved test confusion matrices and training-only threshold decisions; confirm that classification gains remain mixed' if holdout else 'Outer held-out confusion matrices and metric table; thresholds selected only in inner grouped validation, with the same procedure for the pain-history baseline'],
+    ['December 1, 2026', 'Review figures, metric labels and symptom explanations', 'Every displayed value matches the saved aggregate run'],
+    ['December 1, 2026', 'Finalize report, references and presentation text', 'Consistent claims, correct citations and clear study limitations'],
+    ['December 1, 2026', 'Rehearse and review the six minute presentation', 'Timed run and prepared responses for two minutes of questions'],
+    ['December 1, 2026', 'Submit final report, code and presentation', 'Final files packaged; restricted participant data excluded'],
 ], [1.3, 2.65, 3.05])
 h('Suggested six minute presentation allocation', 2)
 table(['Required section', 'Speaking time'], [
@@ -225,6 +256,8 @@ for n, text, url in references:
 
 h('Project evidence and reproducibility', 2)
 p('Primary counts and original classifier results: reports/initial_results.json and reports/runs/mcphases_2022. Expanded block comparisons, intervals, feature coverage and hashes: reports/literature_factor_results.json. Supplementary sources: reports/mpis_results.json and reports/physiopain_results.json. The source-to-feature mapping is in reports/literature_evidence.json. Detailed participant records remain in ignored local folders.')
+if holdout:
+    p('November 5 retrospective holdout: reports/holdout_results.json and reports/retrospective_holdout_analysis.md. Reproduce with .venv/bin/python -m src.holdout and .venv/bin/python -m scripts.report_holdout. The protocol, split, fitted estimators and individual predictions remain under ignored reports/runs/retrospective_holdout. Tests cover participant separation, development-only fitting, threshold selection and protocol preservation.')
 p('Modeling commands: .venv/bin/python -m src.mcphases; .venv/bin/python -m src.mpis; .venv/bin/python -m src.literature_analysis. This report is rebuilt from saved aggregate results with the bundled Python running scripts/build_midpoint_report.py. Repository: https://github.com/alinak78/ml_prediction_pain. The saved local run files, rather than an assumption about the latest GitHub revision, support the new results.')
 
 
@@ -330,6 +363,6 @@ for block in blocks:
 target = OUT / 'midpoint_checkpoint_report.docx'
 doc.save(target)
 (ROOT / 'reports/midpoint_checkpoint_report.md').write_text('\n\n'.join(markdown)+'\n')
-(OUT / 'midpoint_report_content.json').write_text(json.dumps({'blocks': blocks, 'analysis_date': saved['client_date']}, indent=2))
+(OUT / 'midpoint_report_content.json').write_text(json.dumps({'blocks': blocks, 'analysis_date': holdout['client_date'] if holdout else saved['client_date']}, indent=2))
 print(target)
 print('Saved matching report text and content audit.')

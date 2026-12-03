@@ -2,7 +2,7 @@
 
 Alina Kapanova · Fiona Wang · Vicky Wang
 
-**Current midpoint materials, November 2, 2026:** [reviewed presentation](output/presentation/midpoint_checkpoint.pptx) (10 main slides plus a references backup), [speaker notes](output/presentation/midpoint_checkpoint_notes.md), [editable report](output/reports/midpoint_checkpoint_report.docx), and [report text](reports/midpoint_checkpoint_report.md). The expanded analysis considers 29 candidate predictors. Adding five prior-day bodily symptoms to pain severity raises average precision from **0.526 to 0.623**, while balanced accuracy changes from **0.804 to 0.795**. These are exploratory results. All **30 tests pass**; final delivery tasks remain due November 30. [Detailed literature and results](reports/literature_review_and_feature_plan.md).
+**Current midpoint report, November 5, 2026:** [editable report](output/reports/midpoint_checkpoint_report.docx) and [report text](reports/midpoint_checkpoint_report.md). Added a [retrospective participant holdout](reports/retrospective_holdout_analysis.md): 33 development participants and 9 test participants, with no overlap. Test random-forest AP is **0.377** for pain severity, **0.460** with bodily symptoms and **0.494** with bleeding history. The adjusted symptom AP interval includes zero, and classification gains remain mixed. Thresholds were selected using development-only grouped validation. All **35 tests pass**. Individual symptom analysis remains due **November 15**, threshold-result review **November 25**, and delivery **December 1, 2026**. The [reviewed presentation](output/presentation/midpoint_checkpoint.pptx) and its notes retain the November 2 revision; [new speaking text](output/presentation/holdout_update_notes.md) explains the additional analysis. The earlier full-cohort cross-validation result remains AP **0.526 to 0.623** when adding symptoms; these are separate evaluations. The entire cohort was previously inspected, so the new internal holdout is not untouched or independent validation. [Literature and original results](reports/literature_review_and_feature_plan.md).
 
 **Real-data checkpoint, October 24, 2026:** mcPHASES v1.0.0 has been inventoried, processed and evaluated. The primary analysis uses 3,320 labeled days from 42 participants in 2022. Eight targeted tests pass. The previous-day pain baseline has macro F1 **0.781**, compared with **0.770** for the full random forest; added features have not beaten persistence on this metric. These are exploratory participant-held-out results, not an independent clinical validation.
 
@@ -58,9 +58,9 @@ Do not commit the restricted raw files or participant-level derivatives. The exi
 
 ## Limits and remaining work
 
-This is a retrospective one-day-ahead task. Actual report/upload availability at prediction time still requires validation. The limited cohort, missing labels, uncertain sensor processing, class imbalance and substantial subgroup error differences constrain conclusions. No independent final test set exists, and the 2024 data have too few pain labels for useful external testing. Further tuning should use nested participant-grouped validation; the already inspected cohort cannot later be called an untouched final test set.
+This is a retrospective one-day-ahead task. Actual report/upload availability at prediction time still requires validation. The limited cohort, missing labels, uncertain sensor processing, class imbalance and substantial subgroup error differences constrain conclusions. The November 5 internal holdout excludes test participants from fitting and threshold selection in that run, but no untouched independent final test set exists. The 2024 data have too few pain labels for useful external testing. The already inspected cohort cannot later be called an untouched final test set.
 
-The core fixed-model analysis is complete. Remaining delivery work is final output review, figure and explanation polish, report assembly, rehearsal and submission. New nested tuning, external validation and optional pilot collection are extensions beyond the current final scope, not required remaining milestones. No optional wearable pilot has been collected.
+The core fixed-model analysis and November 5 development-only threshold evaluation are complete. Individual symptom contribution analysis remains planned. Threshold-result verification, final output review, figure and explanation polish, report assembly, rehearsal and submission follow. New hyperparameter searches, external validation and optional pilot collection remain beyond the current final scope. No optional wearable pilot has been collected.
 
 ## Code and software checks
 
@@ -73,7 +73,7 @@ The core fixed-model analysis is complete. Remaining delivery work is final outp
 
 Synthetic smoke testing remains available with `.venv/bin/python -m src.pipeline smoke`. Its outputs are software checks only and are kept separately from real results.
 
-Final schedule update: October analysis and count checks are completed. All remaining finalization and submission tasks are due November 30, 2026.
+Final schedule update on November 3: October analysis and count checks are complete. Individual symptom analysis is due November 15; training-only threshold evaluation is due November 25; final review, rehearsal and submission are due December 1, 2026.
 
 ## Completed October 29 follow-up
 
@@ -119,4 +119,21 @@ Aggregate results are in `reports/literature_factor_results.json`; the reusable 
 
 ## Updated midpoint report
 
-The complete cited checkpoint report is `output/reports/midpoint_checkpoint_report.docx`, with matching text in `reports/midpoint_checkpoint_report.md`. It follows the required title, background, dataset/sensing, completed milestones, initial results and next-steps order; explains all five bodily symptoms; includes the November 1 multifactor results and 14 references; and keeps remaining finalization tasks due November 30. Rebuild the editable report using the bundled workspace Python with `scripts/build_midpoint_report.py`.
+The complete cited checkpoint report is `output/reports/midpoint_checkpoint_report.docx`, with matching text in `reports/midpoint_checkpoint_report.md`. It follows the required title, background, dataset/sensing, completed milestones, initial results and next-steps order; explains all five bodily symptoms; includes the November 1 multifactor results, November 5 retrospective holdout and 14 references; and uses the November 15, November 25 and December 1 completion timeline. Rebuild the editable report using the bundled workspace Python with `scripts/build_midpoint_report.py`.
+
+## November 5 retrospective holdout and threshold evaluation
+
+The fixed ID-only split uses 33 development participants (2,579 days, 437 positives) and 9 test participants (741 days, 80 positives). Six prespecified model configurations and two baseline rules are evaluated. All preprocessing and five-fold grouped threshold selection use development participants only. Test values at threshold 0.5: RF pain severity AP **0.377**, symptoms **0.460**, bleeding **0.494**, physiology **0.420**; corresponding balanced accuracies **0.752**, **0.736**, **0.736** and **0.735**. The symptom model removes 12 false alarms but misses four more higher-pain days than severity alone.
+
+Ten thousand paired participant-bootstrap draws give four AP comparisons Bonferroni-adjusted intervals. The symptom-forest AP gain is **+0.083**, adjusted interval **[-0.027, +0.140]**. The cohort was already inspected; these results are not an independent validation or a correction for historical feature selection. Training-only threshold adjustment does not reverse the symptom model’s balanced-accuracy shortfall. Equal-participant weighting preserves the feature-set ranking.
+
+Read [the full analysis](reports/retrospective_holdout_analysis.md), [aggregate results](reports/holdout_results.json) and [presentation update](output/presentation/holdout_update_notes.md). Reproduce and verify:
+
+```sh
+.venv/bin/python -m src.holdout
+.venv/bin/python -m scripts.report_holdout
+.venv/bin/python -m scripts.verify_holdout
+.venv/bin/python -m pytest -q
+```
+
+The saved protocol rejects silent changes to the input data, code or split. Participant assignments, development/test predictions, fitted estimators and detailed fold audits remain ignored under `reports/runs/retrospective_holdout/`. Public outputs contain aggregate results only.

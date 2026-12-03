@@ -1,0 +1,289 @@
+[
+  {
+    "boxes": [
+      {
+        "x": 65,
+        "y": 42,
+        "w": 1150,
+        "h": 100,
+        "size": 44,
+        "bold": true,
+        "color": "#24342E",
+        "paragraphs": [
+          "Predicting menstrual pain"
+        ]
+      },
+      {
+        "x": 70,
+        "y": 165,
+        "w": 1100,
+        "h": 430,
+        "size": 32,
+        "bold": false,
+        "color": "#24342E",
+        "paragraphs": [
+          "Health and lifestyle factors for next-day forecasting\n\nAlina Kapanova, Fiona Wang and Vicky Wang"
+        ]
+      }
+    ],
+    "notes": "15 seconds. We studied whether prior-day health information can help predict higher menstrual cramp severity on the following day."
+  },
+  {
+    "boxes": [
+      {
+        "x": 65,
+        "y": 42,
+        "w": 1150,
+        "h": 100,
+        "size": 44,
+        "bold": true,
+        "color": "#24342E",
+        "paragraphs": [
+          "Research question"
+        ]
+      },
+      {
+        "x": 70,
+        "y": 165,
+        "w": 1100,
+        "h": 430,
+        "size": 32,
+        "bold": false,
+        "color": "#24342E",
+        "paragraphs": [
+          "Can symptoms and wearable data add information beyond yesterday\u2019s pain?\n\nOutcome: moderate-or-higher cramps on the next day"
+        ]
+      }
+    ],
+    "notes": "40 seconds. Menstrual pain can interfere with daily life. Our goal is to compare added information with a strong previous-day pain baseline. This outcome threshold is a project definition, not a clinical cutoff. Background: Armour et al., 2019, doi:10.1089/jwh.2018.7615."
+  },
+  {
+    "boxes": [
+      {
+        "x": 65,
+        "y": 42,
+        "w": 1150,
+        "h": 100,
+        "size": 44,
+        "bold": true,
+        "color": "#24342E",
+        "paragraphs": [
+          "Data and predictors"
+        ]
+      },
+      {
+        "x": 70,
+        "y": 165,
+        "w": 1100,
+        "h": 430,
+        "size": 32,
+        "bold": false,
+        "color": "#24342E",
+        "paragraphs": [
+          "mcPHASES 2022: 42 participants\n3,320 labeled days; 517 higher-pain days\n\nPrior-day pain, five symptoms, bleeding history and wearable measurements"
+        ]
+      }
+    ],
+    "notes": "45 seconds. We used the mcPHASES dataset, 2022 diary records with observed outcomes. The five additional symptoms are headache, fatigue, bloating, indigestion and sore breasts. Predictors come from the exact preceding calendar day, and missing outcomes are not imputed. Source: Lin et al., mcPHASES, doi:10.13026/zx6a-2c81."
+  },
+  {
+    "boxes": [
+      {
+        "x": 65,
+        "y": 42,
+        "w": 1150,
+        "h": 100,
+        "size": 44,
+        "bold": true,
+        "color": "#24342E",
+        "paragraphs": [
+          "Evaluation design"
+        ]
+      },
+      {
+        "x": 70,
+        "y": 165,
+        "w": 1100,
+        "h": 430,
+        "size": 32,
+        "bold": false,
+        "color": "#24342E",
+        "paragraphs": [
+          "33 development participants\n9 test participants, 741 days\n\nPreprocessing and threshold selection used development participants only"
+        ]
+      }
+    ],
+    "notes": "45 seconds. The original work used five participant-grouped folds. We later performed a retrospective participant split. All preprocessing and threshold selection for that run used development participants. The entire cohort had already been inspected, so this is an internal retrospective holdout, not an untouched independent test."
+  },
+  {
+    "boxes": [
+      {
+        "x": 65,
+        "y": 42,
+        "w": 1150,
+        "h": 100,
+        "size": 44,
+        "bold": true,
+        "color": "#24342E",
+        "paragraphs": [
+          "Holdout ranking performance"
+        ]
+      },
+      {
+        "x": 70,
+        "y": 165,
+        "w": 1100,
+        "h": 430,
+        "size": 32,
+        "bold": false,
+        "color": "#24342E",
+        "paragraphs": [
+          "Pain + bleeding: 0.494\nPain + symptoms: 0.460\nPain severity only: 0.377\n\nAverage precision; test prevalence 0.108"
+        ]
+      }
+    ],
+    "notes": "55 seconds. Average precision describes how well scores rank positive days across thresholds, rather than percentage accuracy. The symptom model exceeded pain severity by 0.083, but the adjusted interval from minus 0.027 to plus 0.140 includes zero. Bleeding history had the highest AP among these prespecified forests. Source: reports/retrospective_holdout_analysis.md."
+  },
+  {
+    "boxes": [
+      {
+        "x": 65,
+        "y": 42,
+        "w": 1150,
+        "h": 100,
+        "size": 44,
+        "bold": true,
+        "color": "#24342E",
+        "paragraphs": [
+          "Classification tradeoffs"
+        ]
+      },
+      {
+        "x": 70,
+        "y": 165,
+        "w": 1100,
+        "h": 430,
+        "size": 32,
+        "bold": false,
+        "color": "#24342E",
+        "paragraphs": [
+          "Pain severity: balanced accuracy 0.752\nPain + symptoms: 0.736\n\nSymptoms produced 12 fewer false alarms and missed 4 more positive days"
+        ]
+      }
+    ],
+    "notes": "45 seconds. At threshold 0.5, the pain-only model had better balanced accuracy. Adding symptoms reduced false alarms from 55 to 43 but increased missed positive days from 33 to 37. The development-selected threshold slightly improved symptom balanced accuracy to 0.743, still below pain severity at 0.752."
+  },
+  {
+    "boxes": [
+      {
+        "x": 65,
+        "y": 42,
+        "w": 1150,
+        "h": 100,
+        "size": 44,
+        "bold": true,
+        "color": "#24342E",
+        "paragraphs": [
+          "Individual symptom contributions"
+        ]
+      },
+      {
+        "x": 70,
+        "y": 165,
+        "w": 450,
+        "h": 430,
+        "size": 32,
+        "bold": false,
+        "color": "#24342E",
+        "paragraphs": [
+          "Sore breasts had the largest observed permutation decrease.\n\nAll five removal intervals included zero."
+        ]
+      }
+    ],
+    "notes": "50 seconds. We refit the model five times, each time removing one symptom. All five paired participant-bootstrap intervals for full minus reduced AP include zero. The chart shows a different analysis: mean drop in AP after shuffling each symptom in the already fitted test model. Sore breasts had the largest observed decrease, but correlated symptoms, implausible shuffled combinations, and nine test participants make rankings uncertain. Source: reports/individual_symptom_analysis.md.",
+    "chart": {
+      "position": {
+        "left": 580,
+        "top": 160,
+        "width": 620,
+        "height": 410
+      },
+      "categories": [
+        "Headache",
+        "Fatigue",
+        "Bloating",
+        "Indigestion",
+        "Sore breasts"
+      ],
+      "series_name": "Mean AP decrease after shuffling",
+      "values": [
+        0.004,
+        0.009,
+        -0.007,
+        0.013,
+        0.051
+      ],
+      "axis_max": 0.08,
+      "axis_min": -0.02,
+      "format": "0.000"
+    }
+  },
+  {
+    "boxes": [
+      {
+        "x": 65,
+        "y": 42,
+        "w": 1150,
+        "h": 100,
+        "size": 44,
+        "bold": true,
+        "color": "#24342E",
+        "paragraphs": [
+          "Conclusions and limitations"
+        ]
+      },
+      {
+        "x": 70,
+        "y": 165,
+        "w": 1100,
+        "h": 430,
+        "size": 32,
+        "bold": false,
+        "color": "#24342E",
+        "paragraphs": [
+          "Pain history is a strong baseline.\nAdded features improved ranking in some comparisons, with mixed classification results.\n\nIndependent prospective evaluation is needed."
+        ]
+      }
+    ],
+    "notes": "45 seconds. Wearables improved ranking in an earlier matched comparison but did not improve macro F1. Our data are small and retrospective, with missing labels and uncertain real-time availability. We cannot infer causality or clinical readiness. A frozen model needs evaluation in an independent cohort."
+  },
+  {
+    "boxes": [
+      {
+        "x": 65,
+        "y": 42,
+        "w": 1150,
+        "h": 100,
+        "size": 44,
+        "bold": true,
+        "color": "#24342E",
+        "paragraphs": [
+          "Questions"
+        ]
+      },
+      {
+        "x": 70,
+        "y": 165,
+        "w": 1100,
+        "h": 430,
+        "size": 32,
+        "bold": false,
+        "color": "#24342E",
+        "paragraphs": [
+          "Thank you"
+        ]
+      }
+    ],
+    "notes": "20 seconds. We welcome questions. Key sources: mcPHASES doi:10.13026/zx6a-2c81; Armour et al. doi:10.1089/jwh.2018.7615. Project analyses: reports/final_project_report.md and reports/individual_symptom_analysis.md."
+  }
+]

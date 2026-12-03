@@ -1,0 +1,60 @@
+{
+  "status": "exploratory post-hoc analysis on previously inspected cohort",
+  "development_participants": 33,
+  "test_participants": 9,
+  "test_days": 741,
+  "bootstrap_draws": 5000,
+  "permutation_repeats": 100,
+  "results": [
+    {
+      "symptom": "headaches",
+      "full_ap": 0.46028304572756606,
+      "reduced_ap": 0.44987094984040965,
+      "delta": 0.010412095887156414,
+      "ci_low": -0.03725819153914935,
+      "ci_high": 0.039414063081994404,
+      "permutation_mean": 0.0039258661607104225,
+      "permutation_sd": 0.019873553786504947
+    },
+    {
+      "symptom": "fatigue",
+      "full_ap": 0.46028304572756606,
+      "reduced_ap": 0.45803974660065844,
+      "delta": 0.0022432991269076274,
+      "ci_low": -0.01353369051520139,
+      "ci_high": 0.01876905656715794,
+      "permutation_mean": 0.008595526933984087,
+      "permutation_sd": 0.015612182571094736
+    },
+    {
+      "symptom": "bloating",
+      "full_ap": 0.46028304572756606,
+      "reduced_ap": 0.46733202582139477,
+      "delta": -0.007048980093828705,
+      "ci_low": -0.023406068754183162,
+      "ci_high": 0.017992261762296426,
+      "permutation_mean": -0.007286460198475228,
+      "permutation_sd": 0.02151021133549564
+    },
+    {
+      "symptom": "indigestion",
+      "full_ap": 0.46028304572756606,
+      "reduced_ap": 0.4561013045174325,
+      "delta": 0.004181741210133538,
+      "ci_low": -0.022501993500968317,
+      "ci_high": 0.014057808580224715,
+      "permutation_mean": 0.013386747444930118,
+      "permutation_sd": 0.011755871014541175
+    },
+    {
+      "symptom": "sorebreasts",
+      "full_ap": 0.46028304572756606,
+      "reduced_ap": 0.43816593944094057,
+      "delta": 0.0221171062866255,
+      "ci_low": -0.02739260654214759,
+      "ci_high": 0.0662022766435074,
+      "permutation_mean": 0.05061804716328648,
+      "permutation_sd": 0.020024673954091594
+    }
+  ]
+}

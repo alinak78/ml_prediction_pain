@@ -1,0 +1,1083 @@
+{
+  "status": "RETROSPECTIVE_HOLDOUT_PREVIOUSLY_INSPECTED_COHORT",
+  "client_date": "2026-11-05",
+  "protocol_sha256": "d0dc434579eb27fac11fc34edf230027e327a5ee4bc35b83e0dce19947594eb1",
+  "code_sha256": "c08d1b944da44c8f9d6c97d96e50f7201df3f5364dfb0319f6de41b7f67b631c",
+  "sklearn_version": "1.9.1",
+  "source": "mcPHASES 2022, existing exact-prior-day features and observed outcomes",
+  "development": {
+    "participants": 33,
+    "days": 2579,
+    "positive_days": 437,
+    "positive_prevalence": 0.16944552151996897
+  },
+  "test": {
+    "participants": 9,
+    "days": 741,
+    "positive_days": 80,
+    "positive_prevalence": 0.10796221322537113
+  },
+  "participant_overlap": 0,
+  "bootstrap_replicates": 10000,
+  "feature_sets": {
+    "rf_history": [
+      "previous_cramp_severity"
+    ],
+    "rf_symptoms": [
+      "previous_cramp_severity",
+      "headaches_lag1",
+      "fatigue_lag1",
+      "bloating_lag1",
+      "indigestion_lag1",
+      "sorebreasts_lag1"
+    ],
+    "rf_bleeding": [
+      "previous_cramp_severity",
+      "flow_lag1",
+      "days_since_observed_flow_lag1",
+      "days_since_confirmed_flow_onset_lag1"
+    ],
+    "rf_physiology": [
+      "previous_cramp_severity",
+      "resting_hr_lag1",
+      "nightly_temperature_lag1",
+      "respiratory_rate_lag1",
+      "hrv_rmssd_lag1",
+      "fitbit_stress_score_lag1"
+    ],
+    "lr_history": [
+      "previous_cramp_severity"
+    ],
+    "lr_symptoms": [
+      "previous_cramp_severity",
+      "headaches_lag1",
+      "fatigue_lag1",
+      "bloating_lag1",
+      "indigestion_lag1",
+      "sorebreasts_lag1"
+    ]
+  },
+  "metrics": [
+    {
+      "model": "rf_history",
+      "rule": "fixed_0.5",
+      "threshold": 0.5,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.7243956043956044,
+      "balanced_accuracy": 0.7521463691376702,
+      "precision": 0.46078431372549017,
+      "recall": 0.5875,
+      "average_precision": 0.3772952789563634,
+      "roc_auc": 0.7571293494704991,
+      "false_alarms_per_100_days": 7.422402159244265,
+      "false_positive_rate": 0.0832072617246596,
+      "tn": 606,
+      "fp": 55,
+      "fn": 33,
+      "tp": 47
+    },
+    {
+      "model": "rf_history",
+      "rule": "development_selected",
+      "threshold": 0.46,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.7243956043956044,
+      "balanced_accuracy": 0.7521463691376702,
+      "precision": 0.46078431372549017,
+      "recall": 0.5875,
+      "average_precision": 0.3772952789563634,
+      "roc_auc": 0.7571293494704991,
+      "false_alarms_per_100_days": 7.422402159244265,
+      "false_positive_rate": 0.0832072617246596,
+      "tn": 606,
+      "fp": 55,
+      "fn": 33,
+      "tp": 47
+    },
+    {
+      "model": "rf_symptoms",
+      "rule": "fixed_0.5",
+      "threshold": 0.5,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.7286410078001977,
+      "balanced_accuracy": 0.7362235249621785,
+      "precision": 0.5,
+      "recall": 0.5375,
+      "average_precision": 0.46028304572756606,
+      "roc_auc": 0.811677382753404,
+      "false_alarms_per_100_days": 5.802968960863698,
+      "false_positive_rate": 0.06505295007564296,
+      "tn": 618,
+      "fp": 43,
+      "fn": 37,
+      "tp": 43
+    },
+    {
+      "model": "rf_symptoms",
+      "rule": "development_selected",
+      "threshold": 0.46,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.7227568564666573,
+      "balanced_accuracy": 0.7426720877458397,
+      "precision": 0.46875,
+      "recall": 0.5625,
+      "average_precision": 0.46028304572756606,
+      "roc_auc": 0.811677382753404,
+      "false_alarms_per_100_days": 6.882591093117409,
+      "false_positive_rate": 0.07715582450832073,
+      "tn": 610,
+      "fp": 51,
+      "fn": 35,
+      "tp": 45
+    },
+    {
+      "model": "rf_bleeding",
+      "rule": "fixed_0.5",
+      "threshold": 0.5,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.6975171287699302,
+      "balanced_accuracy": 0.7360627836611195,
+      "precision": 0.40350877192982454,
+      "recall": 0.575,
+      "average_precision": 0.49368758742230834,
+      "roc_auc": 0.8264372163388806,
+      "false_alarms_per_100_days": 9.176788124156545,
+      "false_positive_rate": 0.10287443267776097,
+      "tn": 593,
+      "fp": 68,
+      "fn": 34,
+      "tp": 46
+    },
+    {
+      "model": "rf_bleeding",
+      "rule": "development_selected",
+      "threshold": 0.48,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.6952611851149747,
+      "balanced_accuracy": 0.7392870650529502,
+      "precision": 0.3949579831932773,
+      "recall": 0.5875,
+      "average_precision": 0.49368758742230834,
+      "roc_auc": 0.8264372163388806,
+      "false_alarms_per_100_days": 9.7165991902834,
+      "false_positive_rate": 0.10892586989409984,
+      "tn": 589,
+      "fp": 72,
+      "fn": 33,
+      "tp": 47
+    },
+    {
+      "model": "rf_physiology",
+      "rule": "fixed_0.5",
+      "threshold": 0.5,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.7247499456403566,
+      "balanced_accuracy": 0.7347106656580937,
+      "precision": 0.48863636363636365,
+      "recall": 0.5375,
+      "average_precision": 0.4198507025815364,
+      "roc_auc": 0.8122257942511346,
+      "false_alarms_per_100_days": 6.0728744939271255,
+      "false_positive_rate": 0.0680786686838124,
+      "tn": 616,
+      "fp": 45,
+      "fn": 37,
+      "tp": 43
+    },
+    {
+      "model": "rf_physiology",
+      "rule": "development_selected",
+      "threshold": 0.48,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.720928981348637,
+      "balanced_accuracy": 0.733197806354009,
+      "precision": 0.4777777777777778,
+      "recall": 0.5375,
+      "average_precision": 0.4198507025815364,
+      "roc_auc": 0.8122257942511346,
+      "false_alarms_per_100_days": 6.342780026990553,
+      "false_positive_rate": 0.07110438729198185,
+      "tn": 614,
+      "fp": 47,
+      "fn": 37,
+      "tp": 43
+    },
+    {
+      "model": "lr_history",
+      "rule": "fixed_0.5",
+      "threshold": 0.5,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.7243956043956044,
+      "balanced_accuracy": 0.7521463691376702,
+      "precision": 0.46078431372549017,
+      "recall": 0.5875,
+      "average_precision": 0.38476820785394983,
+      "roc_auc": 0.7584152798789712,
+      "false_alarms_per_100_days": 7.422402159244265,
+      "false_positive_rate": 0.0832072617246596,
+      "tn": 606,
+      "fp": 55,
+      "fn": 33,
+      "tp": 47
+    },
+    {
+      "model": "lr_history",
+      "rule": "development_selected",
+      "threshold": 0.47,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.7243956043956044,
+      "balanced_accuracy": 0.7521463691376702,
+      "precision": 0.46078431372549017,
+      "recall": 0.5875,
+      "average_precision": 0.38476820785394983,
+      "roc_auc": 0.7584152798789712,
+      "false_alarms_per_100_days": 7.422402159244265,
+      "false_positive_rate": 0.0832072617246596,
+      "tn": 606,
+      "fp": 55,
+      "fn": 33,
+      "tp": 47
+    },
+    {
+      "model": "lr_symptoms",
+      "rule": "fixed_0.5",
+      "threshold": 0.5,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.7001380645570825,
+      "balanced_accuracy": 0.7415563540090772,
+      "precision": 0.4051724137931034,
+      "recall": 0.5875,
+      "average_precision": 0.4380035727673227,
+      "roc_auc": 0.778999621785174,
+      "false_alarms_per_100_days": 9.31174089068826,
+      "false_positive_rate": 0.1043872919818457,
+      "tn": 592,
+      "fp": 69,
+      "fn": 33,
+      "tp": 47
+    },
+    {
+      "model": "lr_symptoms",
+      "rule": "development_selected",
+      "threshold": 0.48,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.6962175123762376,
+      "balanced_accuracy": 0.7440242057488653,
+      "precision": 0.39344262295081966,
+      "recall": 0.6,
+      "average_precision": 0.4380035727673227,
+      "roc_auc": 0.778999621785174,
+      "false_alarms_per_100_days": 9.986504723346828,
+      "false_positive_rate": 0.11195158850226929,
+      "tn": 587,
+      "fp": 74,
+      "fn": 32,
+      "tp": 48
+    },
+    {
+      "model": "previous_pain_rule",
+      "rule": "fixed",
+      "threshold": 0.5,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.712108470175128,
+      "balanced_accuracy": 0.7040185325264751,
+      "precision": 0.5068493150684932,
+      "recall": 0.4625,
+      "average_precision": 0.2924474978278151,
+      "roc_auc": 0.7040185325264751,
+      "false_alarms_per_100_days": 4.8582995951417,
+      "false_positive_rate": 0.05446293494704992,
+      "tn": 625,
+      "fp": 36,
+      "fn": 43,
+      "tp": 37
+    },
+    {
+      "model": "majority",
+      "rule": "fixed",
+      "threshold": 0.5,
+      "participants": 9,
+      "labeled_days": 741,
+      "positive_days": 80,
+      "positive_prevalence": 0.10796221322537113,
+      "macro_f1": 0.4714693295292439,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "average_precision": 0.10796221322537113,
+      "roc_auc": 0.5,
+      "false_alarms_per_100_days": 0.0,
+      "false_positive_rate": 0.0,
+      "tn": 661,
+      "fp": 0,
+      "fn": 80,
+      "tp": 0
+    }
+  ],
+  "confidence_intervals": [
+    {
+      "model": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "ci_low": 0.20960751514807704,
+      "ci_high": 0.5165103781752542,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.6490161391227453,
+      "ci_high": 0.8222080588921361,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "ci_low": 0.6397472199009685,
+      "ci_high": 0.779262386836361,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_history",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "ci_low": 0.20960751514807704,
+      "ci_high": 0.5165103781752542,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_history",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.6490161391227453,
+      "ci_high": 0.8222080588921361,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_history",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "ci_low": 0.6397472199009685,
+      "ci_high": 0.779262386836361,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_symptoms",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "ci_low": 0.2714208944289557,
+      "ci_high": 0.5794441363311474,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_symptoms",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.6235245851457472,
+      "ci_high": 0.8101412902026399,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_symptoms",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "ci_low": 0.6239180561038447,
+      "ci_high": 0.7918673440214643,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_symptoms",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "ci_low": 0.2714208944289557,
+      "ci_high": 0.5794441363311474,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_symptoms",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.6358361340742298,
+      "ci_high": 0.8108656720517454,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_symptoms",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "ci_low": 0.631432358195194,
+      "ci_high": 0.7782444242021499,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "ci_low": 0.3210333808025667,
+      "ci_high": 0.6223618923931777,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.629735717175059,
+      "ci_high": 0.8061806265648352,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "ci_low": 0.6136038376674586,
+      "ci_high": 0.751064389221602,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "ci_low": 0.3210333808025667,
+      "ci_high": 0.6223618923931777,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.6368953822965195,
+      "ci_high": 0.8058595727756124,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "ci_low": 0.6117465400229164,
+      "ci_high": 0.7500557094661436,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "ci_low": 0.2544612941376219,
+      "ci_high": 0.5481806584999264,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.635202237656746,
+      "ci_high": 0.7968743990305591,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "ci_low": 0.6359709988854516,
+      "ci_high": 0.7825586972132103,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "ci_low": 0.2544612941376219,
+      "ci_high": 0.5481806584999264,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.635202237656746,
+      "ci_high": 0.7942848684029061,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "ci_low": 0.6347452231232791,
+      "ci_high": 0.7765204843834571,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_history",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "ci_low": 0.2037923213144835,
+      "ci_high": 0.5431336096906446,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_history",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.6490161391227453,
+      "ci_high": 0.8222080588921361,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_history",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "ci_low": 0.6397472199009685,
+      "ci_high": 0.779262386836361,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_history",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "ci_low": 0.2037923213144835,
+      "ci_high": 0.5431336096906446,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_history",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.6490161391227453,
+      "ci_high": 0.8222080588921361,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_history",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "ci_low": 0.6397472199009685,
+      "ci_high": 0.779262386836361,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "ci_low": 0.25016781026192136,
+      "ci_high": 0.5975105775873585,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.6306633231073947,
+      "ci_high": 0.8101511331951765,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "ci_low": 0.6203129097106896,
+      "ci_high": 0.748730315754604,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "ci_low": 0.25016781026192136,
+      "ci_high": 0.5975105775873585,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.630360695147882,
+      "ci_high": 0.8127032232846205,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "ci_low": 0.6178266281202043,
+      "ci_high": 0.7425919982884039,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "previous_pain_rule",
+      "rule": "fixed",
+      "metric": "average_precision",
+      "ci_low": 0.16633940186636587,
+      "ci_high": 0.39567570157978244,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "previous_pain_rule",
+      "rule": "fixed",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.6214611467570523,
+      "ci_high": 0.760257579679814,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "previous_pain_rule",
+      "rule": "fixed",
+      "metric": "macro_f1",
+      "ci_low": 0.6298427281814921,
+      "ci_high": 0.7666956467842038,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "majority",
+      "rule": "fixed",
+      "metric": "average_precision",
+      "ci_low": 0.06638402793063809,
+      "ci_high": 0.15274151436031333,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "majority",
+      "rule": "fixed",
+      "metric": "balanced_accuracy",
+      "ci_low": 0.5,
+      "ci_high": 0.5,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "majority",
+      "rule": "fixed",
+      "metric": "macro_f1",
+      "ci_low": 0.4586572438162544,
+      "ci_high": 0.4828342264208541,
+      "valid_bootstrap_replicates": 10000
+    }
+  ],
+  "paired_differences": [
+    {
+      "model": "rf_symptoms",
+      "reference": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "delta": 0.08298776677120268,
+      "ci_low": -0.00016199841290588687,
+      "ci_high": 0.13480105593375954,
+      "valid_bootstrap_replicates": 10000,
+      "bonferroni_ci_low": -0.02721884976006105,
+      "bonferroni_ci_high": 0.1398943936474267,
+      "family_size": 4,
+      "marginal_confidence_level": 0.9875
+    },
+    {
+      "model": "rf_symptoms",
+      "reference": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "delta": -0.015922844175491724,
+      "ci_low": -0.042401423116283504,
+      "ci_high": 0.007563919184695115,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_symptoms",
+      "reference": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "delta": 0.00424540340459334,
+      "ci_low": -0.027652426765347037,
+      "ci_high": 0.0354785532832053,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_symptoms",
+      "reference": "rf_history",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "delta": 0.08298776677120268,
+      "ci_low": -0.00016199841290588687,
+      "ci_high": 0.13480105593375954,
+      "valid_bootstrap_replicates": 10000,
+      "bonferroni_ci_low": -0.02721884976006105,
+      "bonferroni_ci_high": 0.1398943936474267,
+      "family_size": 4,
+      "marginal_confidence_level": 0.9875
+    },
+    {
+      "model": "rf_symptoms",
+      "reference": "rf_history",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "delta": -0.009474281391830486,
+      "ci_low": -0.03184875662454145,
+      "ci_high": 0.013768796992481125,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_symptoms",
+      "reference": "rf_history",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "delta": -0.0016387479289470264,
+      "ci_low": -0.02508981965490791,
+      "ci_high": 0.026736356984143228,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "reference": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "delta": 0.11639230846594495,
+      "ci_low": 0.04614100906915284,
+      "ci_high": 0.16835115908152157,
+      "valid_bootstrap_replicates": 10000,
+      "bonferroni_ci_low": 0.023529133963144877,
+      "bonferroni_ci_high": 0.17695970219158286,
+      "family_size": 4,
+      "marginal_confidence_level": 0.9875
+    },
+    {
+      "model": "rf_bleeding",
+      "reference": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "delta": -0.016083585476550644,
+      "ci_low": -0.031324376544122304,
+      "ci_high": -0.002325467978991873,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "reference": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "delta": -0.026878475625674136,
+      "ci_low": -0.05731302483695038,
+      "ci_high": -0.003276790854071917,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "reference": "rf_history",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "delta": 0.11639230846594495,
+      "ci_low": 0.04614100906915284,
+      "ci_high": 0.16835115908152157,
+      "valid_bootstrap_replicates": 10000,
+      "bonferroni_ci_low": 0.023529133963144877,
+      "bonferroni_ci_high": 0.17695970219158286,
+      "family_size": 4,
+      "marginal_confidence_level": 0.9875
+    },
+    {
+      "model": "rf_bleeding",
+      "reference": "rf_history",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "delta": -0.012859304084720025,
+      "ci_low": -0.032998102781500956,
+      "ci_high": 0.009430552565704946,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_bleeding",
+      "reference": "rf_history",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "delta": -0.029134419280629653,
+      "ci_low": -0.06612359907629084,
+      "ci_high": 0.0008520988227417245,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "reference": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "delta": 0.042555423625173006,
+      "ci_low": -0.041824989622209804,
+      "ci_high": 0.11846118133865424,
+      "valid_bootstrap_replicates": 10000,
+      "bonferroni_ci_low": -0.059718538327235504,
+      "bonferroni_ci_high": 0.13103577538973543,
+      "family_size": 4,
+      "marginal_confidence_level": 0.9875
+    },
+    {
+      "model": "rf_physiology",
+      "reference": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "delta": -0.01743570347957646,
+      "ci_low": -0.03738503566300139,
+      "ci_high": 0.0008032174264115805,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "reference": "rf_history",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "delta": 0.00035434124475219875,
+      "ci_low": -0.012226361014229581,
+      "ci_high": 0.015639850757117307,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "reference": "rf_history",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "delta": 0.042555423625173006,
+      "ci_low": -0.041824989622209804,
+      "ci_high": 0.11846118133865424,
+      "valid_bootstrap_replicates": 10000,
+      "bonferroni_ci_low": -0.059718538327235504,
+      "bonferroni_ci_high": 0.13103577538973543,
+      "family_size": 4,
+      "marginal_confidence_level": 0.9875
+    },
+    {
+      "model": "rf_physiology",
+      "reference": "rf_history",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "delta": -0.018948562783661194,
+      "ci_low": -0.03814438058288005,
+      "ci_high": -0.0004997501249375258,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "rf_physiology",
+      "reference": "rf_history",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "delta": -0.003466623046967321,
+      "ci_low": -0.013978351505894193,
+      "ci_high": 0.012212194811937027,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "reference": "lr_history",
+      "rule": "fixed_0.5",
+      "metric": "average_precision",
+      "delta": 0.053235364913372885,
+      "ci_low": 0.02628248984355845,
+      "ci_high": 0.08801177862124905,
+      "valid_bootstrap_replicates": 10000,
+      "bonferroni_ci_low": 0.01881199743599219,
+      "bonferroni_ci_high": 0.09393480283973019,
+      "family_size": 4,
+      "marginal_confidence_level": 0.9875
+    },
+    {
+      "model": "lr_symptoms",
+      "reference": "lr_history",
+      "rule": "fixed_0.5",
+      "metric": "balanced_accuracy",
+      "delta": -0.010590015128593033,
+      "ci_low": -0.03416851739629644,
+      "ci_high": 0.012446644097733217,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "reference": "lr_history",
+      "rule": "fixed_0.5",
+      "metric": "macro_f1",
+      "delta": -0.024257539838521858,
+      "ci_low": -0.05014423407919202,
+      "ci_high": 0.007826200114181125,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "reference": "lr_history",
+      "rule": "development_selected",
+      "metric": "average_precision",
+      "delta": 0.053235364913372885,
+      "ci_low": 0.02628248984355845,
+      "ci_high": 0.08801177862124905,
+      "valid_bootstrap_replicates": 10000,
+      "bonferroni_ci_low": 0.01881199743599219,
+      "bonferroni_ci_high": 0.09393480283973019,
+      "family_size": 4,
+      "marginal_confidence_level": 0.9875
+    },
+    {
+      "model": "lr_symptoms",
+      "reference": "lr_history",
+      "rule": "development_selected",
+      "metric": "balanced_accuracy",
+      "delta": -0.008122163388804893,
+      "ci_low": -0.035532923904700114,
+      "ci_high": 0.019290918457462447,
+      "valid_bootstrap_replicates": 10000
+    },
+    {
+      "model": "lr_symptoms",
+      "reference": "lr_history",
+      "rule": "development_selected",
+      "metric": "macro_f1",
+      "delta": -0.02817809201936672,
+      "ci_low": -0.055894254416732125,
+      "ci_high": 0.003850351029513477,
+      "valid_bootstrap_replicates": 10000
+    }
+  ],
+  "coverage": [
+    {
+      "model": "rf_history",
+      "split": "development",
+      "mean_observed_feature_fraction": 0.9302055060100815,
+      "complete_feature_days": 2399
+    },
+    {
+      "model": "rf_history",
+      "split": "test",
+      "mean_observed_feature_fraction": 0.9244264507422402,
+      "complete_feature_days": 685
+    },
+    {
+      "model": "rf_symptoms",
+      "split": "development",
+      "mean_observed_feature_fraction": 0.9302055060100815,
+      "complete_feature_days": 2399
+    },
+    {
+      "model": "rf_symptoms",
+      "split": "test",
+      "mean_observed_feature_fraction": 0.9244264507422402,
+      "complete_feature_days": 685
+    },
+    {
+      "model": "rf_bleeding",
+      "split": "development",
+      "mean_observed_feature_fraction": 0.7487398216362932,
+      "complete_feature_days": 918
+    },
+    {
+      "model": "rf_bleeding",
+      "split": "test",
+      "mean_observed_feature_fraction": 0.7945344129554656,
+      "complete_feature_days": 330
+    },
+    {
+      "model": "rf_physiology",
+      "split": "development",
+      "mean_observed_feature_fraction": 0.7922967558485201,
+      "complete_feature_days": 1073
+    },
+    {
+      "model": "rf_physiology",
+      "split": "test",
+      "mean_observed_feature_fraction": 0.7827260458839406,
+      "complete_feature_days": 262
+    },
+    {
+      "model": "lr_history",
+      "split": "development",
+      "mean_observed_feature_fraction": 0.9302055060100815,
+      "complete_feature_days": 2399
+    },
+    {
+      "model": "lr_history",
+      "split": "test",
+      "mean_observed_feature_fraction": 0.9244264507422402,
+      "complete_feature_days": 685
+    },
+    {
+      "model": "lr_symptoms",
+      "split": "development",
+      "mean_observed_feature_fraction": 0.9302055060100815,
+      "complete_feature_days": 2399
+    },
+    {
+      "model": "lr_symptoms",
+      "split": "test",
+      "mean_observed_feature_fraction": 0.9244264507422402,
+      "complete_feature_days": 685
+    }
+  ],
+  "equal_participant_sensitivity": [
+    {
+      "model": "rf_history",
+      "average_precision": 0.36450363049540435,
+      "positive_prevalence": 0.1046002070464694
+    },
+    {
+      "model": "rf_symptoms",
+      "average_precision": 0.44689265080023877,
+      "positive_prevalence": 0.1046002070464694
+    },
+    {
+      "model": "rf_bleeding",
+      "average_precision": 0.47905223519274526,
+      "positive_prevalence": 0.1046002070464694
+    },
+    {
+      "model": "rf_physiology",
+      "average_precision": 0.4067798909582027,
+      "positive_prevalence": 0.1046002070464694
+    },
+    {
+      "model": "lr_history",
+      "average_precision": 0.37021585314356475,
+      "positive_prevalence": 0.1046002070464694
+    },
+    {
+      "model": "lr_symptoms",
+      "average_precision": 0.4242692036652483,
+      "positive_prevalence": 0.1046002070464694
+    }
+  ],
+  "limitations": [
+    "All participants were already used in inspected earlier analyses; this is a retrospective internal holdout, not an untouched final test set.",
+    "The split and six model specifications were fixed once; no search, split retry or test-driven threshold tuning.",
+    "Threshold selection uses development-only participant CV; its OOF performance is a selection criterion, not an unbiased final estimate.",
+    "10,000 paired participant-cluster bootstrap draws condition on these fixed predictions; no model refitting or development-sample uncertainty.",
+    "Only nine test participants; bootstrap intervals and nominal multiplicity adjustment are approximate and unstable.",
+    "Bonferroni adjustment covers four AP contrasts in this run, not historical comparisons, feature selection or descriptive classification metrics.",
+    "No independent cohort, prospective availability verification, causal inference, diagnosis or clinical validation."
+  ]
+}

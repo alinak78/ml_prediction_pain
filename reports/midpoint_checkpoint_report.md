@@ -8,9 +8,9 @@ Predicting menstrual pain using health and lifestyle factors
 
 Team: Alina Kapanova, Fiona Wang and Vicky Wang
 
-Analysis checkpoint: November 1, 2026 | Presentation: 6 minutes plus 2 minutes for questions
+Analysis checkpoint: November 5, 2026 | Presentation: 6 minutes plus 2 minutes for questions
 
-We have completed the core data processing, model comparison and evaluation. The main finding is that prior-day bodily symptoms improve the ranking of next-day cramp risk beyond prior-day pain severity in mcPHASES, while classification gains are mixed. Pain history remains a strong reference. Our evidence supports a multifactor forecasting analysis with explicit limits on generalization and clinical use.
+We have completed the core data processing, model comparison and evaluation. Prior-day bodily symptoms add ranking information beyond prior-day pain severity in the original mcPHASES cross-validation analysis, while classification gains are mixed. Pain history remains a strong reference. A November 5 retrospective participant holdout also shows a numerical symptom AP gain, but its adjusted interval includes zero; bleeding history has the highest AP among the prespecified test forests. Our evidence supports a multifactor forecasting analysis with explicit limits on generalization and clinical use.
 
 ## 1 Background
 
@@ -18,7 +18,7 @@ We have completed the core data processing, model comparison and evaluation. The
 
 Menstrual pain can disrupt study, work and daily activities. A systematic review of 38 studies involving 21,573 young women estimated dysmenorrhea prevalence at 71.1%; separate pooled estimates found 20.1% reporting school or university absence and 40.9% reporting impaired classroom performance or concentration. These estimates describe the review populations, rather than the prevalence in our dataset [1].
 
-Our research question is: do prior-day bodily symptoms, sleep, stress or mood, physical activity, bleeding history and wearable physiology add predictive information beyond previous-day cramp severity? We predict whether the following observed study day has moderate-or-higher cramps, using features recorded on the preceding day.
+Our research question is: do prior-day bodily symptoms, sleep, stress or mood, physical activity, bleeding history and wearable physiology add predictive information beyond previous-day cramp severity? We predict whether the following study day has an observed moderate-or-higher cramp label, using features from exact day t-1; missing days are never bridged.
 
 ### Approach and research foundation
 
@@ -125,7 +125,7 @@ Logistic regression provides an additive model; the decision tree captures simpl
 
 Five-fold GroupKFold keeps each participant entirely within one test fold. Feature filtering above 60% missingness, median imputation with indicators and scaling are fitted within training folds. Baselines include majority class, prior pain and prior-flow timing. The extension compares each feature block, the full model, seven models omitting one block and models without cramp history. Settings and decision thresholds remain fixed.
 
-Evaluation includes average precision, macro F1, balanced accuracy, ROC-AUC and confusion counts. We use 2,000 paired participant-bootstrap resamples of fixed held-out predictions. Interpretation uses logistic coefficients and held-out permutation importance; SHAP was proposed but is not part of the completed interpretation. The existing demographic audit concerns the original models and supports only sufficiently represented groups. All 30 software tests pass; saved original model predictions reproduce to a tolerance of 1e-12.
+Evaluation includes average precision, macro F1, balanced accuracy, ROC-AUC and confusion counts. We use 2,000 paired participant-bootstrap resamples of fixed held-out predictions. Interpretation uses logistic coefficients and held-out permutation importance; SHAP was proposed but is not part of the completed interpretation. The existing demographic audit concerns the original models and supports only sufficiently represented groups. All 35 software tests pass; saved original model predictions reproduce to a tolerance of 1e-12.
 
 ## 4 Initial results
 
@@ -188,28 +188,64 @@ The clinical block adds menarche age, cycle length, period duration, live births
 
 PhysioPain supplies a separate current-pain experiment using Empatica E4 recordings and lifestyle surveys [12]. Our usable contrast has 17 participants: 8 with moderate-or-higher menstrual pain, 1 with mild menstrual pain and 8 no-pain controls. Lifestyle logistic balanced accuracy is 0.646, wearable logistic 0.465 and combined logistic 0.472. Adding wearables did not help that model. These short recordings cannot validate next-day forecasting, and neither supplementary analysis evaluates a frozen mcPHASES model externally.
 
+### Retrospective participant holdout added November 5
+
+We added a fixed participant-separated development/test evaluation. Development uses 33 participants and 2,579 days, including 437 higher-pain days. Testing uses 9 participants and 741 days, including 80 higher-pain days (10.8%). Participant overlap is zero. The split was determined once from participant IDs with seed 42 and was not retried based on outcomes.
+
+All 42 participants were already included in inspected earlier analyses. This is therefore a retrospective internal holdout, not an untouched final test set or independent validation. The model specifications and protocol were fixed before fitting this run, after earlier cohort inspection. The earlier cross-validation scores above and the test scores below describe different evaluations and must not be mixed.
+
+Six fixed model specifications test pain severity alone and added symptom, bleeding or physiology blocks. Five-fold participant-grouped validation uses only the 33 development participants. Missingness filtering, imputation and scaling are fit within training folds. Decision thresholds maximize development out-of-fold balanced accuracy on a fixed grid, with the same procedure for matched history models. Final estimators and thresholds were saved before test scoring.
+
+| Test model at threshold 0.5 | Average precision | Balanced accuracy | Macro F1 |
+| --- | --- | --- | --- |
+| RF pain severity | 0.377 | 0.752 | 0.724 |
+| RF pain plus symptoms | 0.460 | 0.736 | 0.729 |
+| RF pain plus bleeding | 0.494 | 0.736 | 0.698 |
+| RF pain plus physiology | 0.420 | 0.735 | 0.725 |
+| LR pain severity | 0.385 | 0.752 | 0.724 |
+| LR pain plus symptoms | 0.438 | 0.742 | 0.700 |
+
+The test AP reference is 0.108. Adding symptoms raises random-forest AP from 0.377 to 0.460. At threshold 0.5, the symptom forest detects 43 of 80 higher-pain days with 43 false positives, compared with 47 detected and 55 false positives for severity alone. Thus, it removes 12 false alarms but misses four more higher-pain days; balanced accuracy decreases from 0.752 to 0.736. Bleeding history reaches AP 0.494, the highest among these prespecified forests, showing that the leading domain varies across evaluations.
+
+### Multiplicity adjustment and training only threshold results
+
+We used 10,000 paired participant-cluster bootstrap resamples of fixed test predictions. Four declared AP contrasts receive Bonferroni-adjusted percentile intervals, each at 98.75% confidence for nominal 95% family coverage. With only nine test participants, these are approximate exploratory intervals. This correction covers these four contrasts, not historical feature searches or descriptive classification metrics.
+
+| AP comparison with matched history model | Change | Adjusted interval |
+| --- | --- | --- |
+| RF pain plus symptoms | +0.083 | [-0.027, +0.140] |
+| RF pain plus bleeding | +0.116 | [+0.024, +0.177] |
+| RF pain plus physiology | +0.043 | [-0.060, +0.131] |
+| LR pain plus symptoms | +0.053 | [+0.019, +0.094] |
+
+The symptom-forest and physiology-forest intervals include zero. Bleeding-forest and symptom-logistic intervals remain positive in this conditional calculation; the latter adds only symptoms and differs from the earlier full-feature logistic analysis. These comparisons are not confirmed effects in a new population.
+
+Development validation selected threshold 0.46 for both history and symptom forests. The symptom forest then detects 45 higher-pain days with 51 false positives, for test balanced accuracy 0.743; the history forest remains at 0.752. This threshold adjustment does not establish better classification than pain history. AP is unchanged by the threshold. Equal weighting of test participants preserves the AP ordering: severity 0.365, symptoms 0.447, bleeding 0.479 and physiology 0.407. Full results and the saved protocol are documented in reports/retrospective_holdout_analysis.md and reports/holdout_results.json.
+
 ## 5 Next steps and discussion
 
 ### Issues encountered and how we handled them
 
 Access delayed the original download, and the later mcPHASES interval had too few observed cramp labels for a meaningful final test. We used the authorized extraction and retained 2022 as the primary cohort. Missing sensors and diaries required explicit quality rules and training-only imputation. Class imbalance required balanced metrics and simple baselines. Correlated symptoms and physiology required block comparisons rather than interpreting a large feature list as evidence of independent effects.
 
-The evidence remains exploratory. The cohorts have already been inspected, and no independent final test set exists. Bootstrap intervals condition on saved predictions, without refitting, and have no correction for the many comparisons. Repeated daily records do not increase the number of independent participants. Prior pain can influence symptoms, sleep and activity, and common diary reporting may contribute to correlations. Actual report or upload availability at forecast time is not established. We do not infer causes, treatment effects, diagnosis or clinical readiness.
+The evidence remains exploratory. The cohorts have already been inspected, and no untouched independent final test set exists. The new retrospective holdout separates fitting and testing within this run and adjusts four AP comparisons, but cannot remove earlier cohort inspection or feature selection. Original cross-validation intervals remain unadjusted. Bootstrap intervals condition on saved predictions without refitting. Repeated daily records do not increase the number of independent participants. Prior pain can influence symptoms, sleep and activity, and common diary reporting may contribute to correlations. Actual report or upload availability at forecast time is not established. We do not infer causes, treatment effects, diagnosis or clinical readiness.
 
 ### Project conclusion at midpoint
 
-We have implemented a reproducible multifactor menstrual-pain forecasting analysis. The clearest additional ranking information comes from the five bodily symptoms when added to pain severity alone. Bleeding history also helps ranking; broader classification and supplementary-cohort gains are inconsistent. We will report both the added information and the limits, rather than selecting one metric to claim universal improvement.
+We have implemented a reproducible multifactor menstrual-pain forecasting analysis. The original cross-validation analysis finds its clearest additional ranking information in the bodily symptom block. In the retrospective holdout, the symptom gain is numerical and uncertain after adjustment, while bleeding history has the highest AP among the prespecified forests. Broader classification and supplementary-cohort gains are inconsistent. We report both the added information and the limits, rather than selecting one metric to claim universal improvement.
 
 ### Final completion timeline
 
-The October core milestones are complete, and the November 1 extensions are complete. Only delivery and presentation tasks remain. New participant collection, restricted-data applications, prospective deployment, threshold tuning and external clinical validation are future extensions outside this final course scope.
+The October core milestones and November 1 extensions are complete. A retrospective participant holdout and development-only threshold evaluation were completed November 5. Individual bodily symptom contribution analysis remains due November 15; threshold-result verification and final explanation review are due November 25. Final review, reporting, rehearsal and submission are due December 1, 2026. These analyses use the existing mcPHASES data and remain exploratory. New participant collection, restricted-data applications, prospective deployment and external clinical validation remain outside this final course scope.
 
 | Due date | Remaining task | Completion evidence |
 | --- | --- | --- |
-| November 30, 2026 | Review figures, metric labels and symptom explanations | Every displayed value matches the saved aggregate run |
-| November 30, 2026 | Finalize report, references and presentation text | Consistent claims, correct citations and clear study limitations |
-| November 30, 2026 | Rehearse and review the six minute presentation | Timed run and prepared responses for two minutes of questions |
-| November 30, 2026 | Submit final report, code and presentation | Final files packaged; restricted participant data excluded |
+| November 15, 2026 | Evaluate individual bodily symptom contributions | Per-symptom removal comparisons and a held-out importance chart, with participant-level uncertainty and correlated symptoms discussed |
+| November 25, 2026 | Verify threshold results and explain the tradeoffs | Review the November 5 saved test confusion matrices and training-only threshold decisions; confirm that classification gains remain mixed |
+| December 1, 2026 | Review figures, metric labels and symptom explanations | Every displayed value matches the saved aggregate run |
+| December 1, 2026 | Finalize report, references and presentation text | Consistent claims, correct citations and clear study limitations |
+| December 1, 2026 | Rehearse and review the six minute presentation | Timed run and prepared responses for two minutes of questions |
+| December 1, 2026 | Submit final report, code and presentation | Final files packaged; restricted participant data excluded |
 
 ### Suggested six minute presentation allocation
 
@@ -258,5 +294,7 @@ Bracketed numbers identify supporting literature or data sources. Our own model 
 ### Project evidence and reproducibility
 
 Primary counts and original classifier results: reports/initial_results.json and reports/runs/mcphases_2022. Expanded block comparisons, intervals, feature coverage and hashes: reports/literature_factor_results.json. Supplementary sources: reports/mpis_results.json and reports/physiopain_results.json. The source-to-feature mapping is in reports/literature_evidence.json. Detailed participant records remain in ignored local folders.
+
+November 5 retrospective holdout: reports/holdout_results.json and reports/retrospective_holdout_analysis.md. Reproduce with .venv/bin/python -m src.holdout and .venv/bin/python -m scripts.report_holdout. The protocol, split, fitted estimators and individual predictions remain under ignored reports/runs/retrospective_holdout. Tests cover participant separation, development-only fitting, threshold selection and protocol preservation.
 
 Modeling commands: .venv/bin/python -m src.mcphases; .venv/bin/python -m src.mpis; .venv/bin/python -m src.literature_analysis. This report is rebuilt from saved aggregate results with the bundled Python running scripts/build_midpoint_report.py. Repository: https://github.com/alinak78/ml_prediction_pain. The saved local run files, rather than an assumption about the latest GitHub revision, support the new results.
